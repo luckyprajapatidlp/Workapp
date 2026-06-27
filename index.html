@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workapp – Book Any Service, Anytime</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --indigo: #6366f1;
+      --indigo-dark: #4f46e5;
+      --indigo-light: #ede9fe;
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --mid: #334155;
+      --muted: #64748b;
+      --soft: #94a3b8;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 60px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--indigo); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--navy); }
+
+    .nav-btn {
+      background: var(--indigo);
+      color: var(--white);
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover { background: var(--indigo-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #f8fafc 0%, #ede9fe 100%);
+      padding: 90px 60px 70px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--indigo-light);
+      color: var(--indigo);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--navy);
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span { color: var(--indigo); }
+
+    .hero p {
+      font-size: 18px;
+      color: #475569;
+      max-width: 520px;
+      margin: 0 auto 38px;
+      line-height: 1.7;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 6px 6px 6px 22px;
+      max-width: 560px;
+      margin: 0 auto 52px;
+      box-shadow: 0 4px 24px rgba(99, 102, 241, 0.15);
+      border: 1.5px solid var(--border);
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      color: var(--navy);
+      font-family: 'Inter', sans-serif;
+      background: transparent;
+    }
+
+    .search-bar input::placeholder { color: var(--soft); }
+
+    .search-btn {
+      background: var(--indigo);
+      color: var(--white);
+      border: none;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .search-btn:hover { background: var(--indigo-dark); }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 56px;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--soft);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    /* ── SHARED SECTION STYLES ── */
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      padding: 80px 60px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .svc-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 28px 22px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .svc-card:hover {
+      border-color: var(--indigo);
+      background: var(--white);
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .svc-icon { font-size: 30px; margin-bottom: 14px; }
+
+    .svc-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    .svc-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .svc-count {
+      font-size: 12px;
+      color: var(--indigo);
+      font-weight: 600;
+      margin-top: 14px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how {
+      background: var(--navy);
+      padding: 80px 60px;
+      text-align: center;
+    }
+
+    .how .section-label { color: #a5b4fc; }
+    .how .section-title { color: var(--white); }
+    .how .section-sub { color: var(--soft); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .step {
+      padding: 36px 28px;
+      background: var(--slate);
+      border-radius: 18px;
+      border: 1px solid var(--mid);
+      text-align: left;
+    }
+
+    .step-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--indigo);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .step-icon { font-size: 34px; margin-bottom: 16px; }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--soft);
+      line-height: 1.7;
+    }
+
+    /* ── BOOKING ── */
+    .booking {
+      padding: 80px 60px;
+    }
+
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .booking-info .section-title { margin-bottom: 18px; }
+
+    .booking-info > p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 30px;
+    }
+
+    .perks {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .perk-dot {
+      width: 24px;
+      height: 24px;
+      background: var(--indigo-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--indigo);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .book-form {
+      background: var(--bg);
+      border-radius: 20px;
+      padding: 38px;
+      border: 1.5px solid var(--border);
+    }
+
+    .form-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 26px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--navy);
+      background: var(--white);
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
+    }
+
+    .form-group select:focus,
+    .form-group input:focus { border-color: var(--indigo); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .book-cta {
+      width: 100%;
+      background: var(--indigo);
+      color: var(--white);
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .book-cta:hover { background: var(--indigo-dark); }
+
+    /* ── TRUST ── */
+    .trust {
+      background: var(--bg);
+      padding: 70px 60px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .trust-card {
+      padding: 30px 18px;
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .trust-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--indigo);
+    }
+
+    .trust-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 80px 60px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .stars { color: #f59e0b; font-size: 15px; margin-bottom: 14px; }
+
+    .review-text {
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--indigo-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--indigo);
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .reviewer-loc {
+      font-size: 12px;
+      color: var(--soft);
+      margin-top: 2px;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--indigo);
+      padding: 72px 60px;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .cta-banner h2 {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner p {
+      font-size: 17px;
+      opacity: 0.85;
+      margin-bottom: 32px;
+    }
+
+    .cta-banner-btns {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--indigo);
+      border: none;
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: opacity 0.2s;
+    }
+
+    .btn-white:hover { opacity: 0.9; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: var(--soft);
+      padding: 60px 60px 36px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--slate);
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.75;
+      max-width: 230px;
+      margin-top: 14px;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 18px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 11px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-bottom-links a {
+      color: #475569;
+      text-decoration: none;
+      font-size: 12px;
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-links a:hover { color: var(--soft); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 48px 40px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    .modal-icon { font-size: 52px; margin-bottom: 18px; }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .modal-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .modal-btn {
+      background: var(--indigo);
+      color: var(--white);
+      border: none;
+      padding: 13px 36px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .modal-btn:hover { background: var(--indigo-dark); }
+
+    /* ── MOBILE RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 24px 48px; }
+      .hero h1 { font-size: 36px; letter-spacing: -1px; }
+      .hero-stats { gap: 28px; flex-wrap: wrap; }
+      .services { padding: 56px 24px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .how { padding: 56px 24px; }
+      .steps { grid-template-columns: 1fr; }
+      .booking { padding: 56px 24px; }
+      .booking-wrap { grid-template-columns: 1fr; gap: 36px; }
+      .trust { padding: 56px 24px; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials { padding: 56px 24px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .cta-banner { padding: 56px 24px; }
+      .cta-banner h2 { font-size: 28px; }
+      .cta-banner-btns { flex-direction: column; align-items: center; }
+      footer { padding: 48px 24px 28px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="#">Work<span>app</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#booking">For Businesses</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <button class="nav-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">✦ Trusted by 2M+ customers worldwide</div>
+    <h1>Book Any Service,<br><span>Anytime. Anywhere.</span></h1>
+    <p>From plumbing to haircuts, cleaning to repairs — Workapp connects you with verified professionals in minutes.</p>
+    <div class="search-bar">
+      <input type="text" id="heroSearch" placeholder="What service do you need? e.g. 'House cleaning'" />
+      <button class="search-btn" onclick="handleSearch()">Find Pros &rarr;</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Verified Pros</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2M+</div>
+        <div class="stat-label">Bookings Made</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.9 ★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">180+</div>
+        <div class="stat-label">Cities Covered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-label">What we offer</div>
+    <div class="section-title">Every service you need</div>
+    <div class="section-sub">Browse our most popular categories and book in under 2 minutes.</div>
+    <div class="services-grid">
+      <div class="svc-card" onclick="selectService('House Cleaning')">
+        <div class="svc-icon">🧹</div>
+        <div class="svc-title">House Cleaning</div>
+        <div class="svc-desc">Deep clean, regular maintenance, move-in/out cleans.</div>
+        <div class="svc-count">8,200+ pros available</div>
+      </div>
+      <div class="svc-card" onclick="selectService('Plumbing')">
+        <div class="svc-icon">🔧</div>
+        <div class="svc-title">Plumbing</div>
+        <div class="svc-desc">Leaks, installs, drain clearing and emergency repairs.</div>
+        <div class="svc-count">3,400+ pros available</div>
+      </div>
+      <div class="svc-card" onclick="selectService('Hair & Beauty')">
+        <div class="svc-icon">✂️</div>
+        <div class="svc-title">Hair & Beauty</div>
+        <div class="svc-desc">Haircuts, styling, colour, nails and beauty at home.</div>
+        <div class="svc-count">12,000+ pros available</div>
+      </div>
+      <div class="svc-card" onclick="selectService('Electrical')">
+        <div class="svc-icon">⚡</div>
+        <div class="svc-title">Electrical</div>
+        <div class="svc-desc">Wiring, fixtures, fuse boards, EV charger installs.</div>
+        <div class="svc-count">2,900+ pros available</div>
+      </div>
+      <div class="svc-card" onclick="selectService('Gardening')">
+        <div class="svc-icon">🌿</div>
+        <div class="svc-title">Gardening</div>
+        <div class="svc-desc">Lawn care, landscaping, hedge trimming, tree work.</div>
+        <div class="svc-count">5,100+ pros available</div>
+      </div>
+      <div class="svc-card" onclick="selectService('Painting & Decorating')">
+        <div class="svc-icon">🖌️</div>
+        <div class="svc-title">Painting & Decorating</div>
+        <div class="svc-desc">Interior, exterior, wallpaper, feature walls.</div>
+        <div class="svc-count">4,600+ pros available</div>
+      </div>
+      <div class="svc-card" onclick="selectService('Personal Training')">
+        <div class="svc-icon">💪</div>
+        <div class="svc-title">Personal Training</div>
+        <div class="svc-desc">1-to-1 fitness coaching, yoga, pilates at home.</div>
+        <div class="svc-count">6,800+ pros available</div>
+      </div>
+      <div class="svc-card" onclick="selectService('Removal & Delivery')">
+        <div class="svc-icon">🚛</div>
+        <div class="svc-title">Removal & Delivery</div>
+        <div class="svc-desc">House moves, furniture delivery, storage solutions.</div>
+        <div class="svc-count">1,900+ pros available</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="section-label">Simple process</div>
+    <div class="section-title">How Workapp works</div>
+    <div class="section-sub">Three steps to a booked professional.</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Step 01</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-title">Choose your service</div>
+        <div class="step-desc">Browse 100+ categories or search exactly what you need. We'll find the best pros in your area instantly.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 02</div>
+        <div class="step-icon">📅</div>
+        <div class="step-title">Pick a time & confirm</div>
+        <div class="step-desc">Select from available slots that work for you. Same-day, next-day, or schedule weeks ahead — your call.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 03</div>
+        <div class="step-icon">⭐</div>
+        <div class="step-title">Relax & rate</div>
+        <div class="step-desc">Your verified pro shows up on time. Pay securely and leave a review to help the community.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section class="booking" id="booking">
+    <div class="booking-wrap">
+      <div class="booking-info">
+        <div class="section-label">Book now</div>
+        <div class="section-title">Ready to get started?</div>
+        <p>Tell us what you need, when you need it, and we'll match you with the right professional. No hassle, no waiting around.</p>
+        <div class="perks">
+          <div class="perk"><div class="perk-dot">✓</div>All pros are background-checked &amp; verified</div>
+          <div class="perk"><div class="perk-dot">✓</div>Transparent pricing before you confirm</div>
+          <div class="perk"><div class="perk-dot">✓</div>Free cancellation up to 24 hours before</div>
+          <div class="perk"><div class="perk-dot">✓</div>Secure payment — released only after job done</div>
+          <div class="perk"><div class="perk-dot">✓</div>24/7 customer support always included</div>
+        </div>
+      </div>
+      <div class="book-form">
+        <div class="form-title">Book an appointment</div>
+        <div class="form-group">
+          <label>Service type</label>
+          <select id="serviceSelect">
+            <option value="">Select a service...</option>
+            <option>House Cleaning</option>
+            <option>Plumbing</option>
+            <option>Hair &amp; Beauty</option>
+            <option>Electrical</option>
+            <option>Gardening</option>
+            <option>Painting &amp; Decorating</option>
+            <option>Personal Training</option>
+            <option>Removal &amp; Delivery</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your location / postcode</label>
+          <input type="text" id="locationInput" placeholder="e.g. London, SW1A 1AA" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred date</label>
+            <input type="date" id="dateInput" />
+          </div>
+          <div class="form-group">
+            <label>Preferred time</label>
+            <select id="timeSelect">
+              <option>Morning (8am – 12pm)</option>
+              <option>Afternoon (12pm – 5pm)</option>
+              <option>Evening (5pm – 8pm)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your full name</label>
+          <input type="text" id="nameInput" placeholder="e.g. Sarah Johnson" />
+        </div>
+        <div class="form-group">
+          <label>Phone number</label>
+          <input type="tel" id="phoneInput" placeholder="e.g. +44 7700 900000" />
+        </div>
+        <button class="book-cta" onclick="submitBooking()">Find available professionals &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STATS -->
+  <section class="trust">
+    <div class="section-label">By the numbers</div>
+    <div class="section-title" style="margin-bottom: 44px;">Why customers choose Workapp</div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-num">98%</div>
+        <div class="trust-label">Satisfaction rate</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-num">&lt;2 min</div>
+        <div class="trust-label">Average booking time</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-num">£0</div>
+        <div class="trust-label">Hidden fees, ever</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-num">24/7</div>
+        <div class="trust-label">Customer support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-label">Customer reviews</div>
+    <div class="section-title">What our customers say</div>
+    <div class="section-sub">Real reviews from real people across the UK.</div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Booked a cleaner for my flat in under 3 minutes. She arrived on time, did an incredible job, and the whole payment was handled seamlessly. Will never go back to searching Google again.</p>
+        <div class="reviewer">
+          <div class="avatar">SJ</div>
+          <div>
+            <div class="reviewer-name">Sarah Johnson</div>
+            <div class="reviewer-loc">London, UK</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">My boiler was leaking at 9pm. Found an emergency plumber on Workapp, he was at my door by 10:30pm. Absolutely lifesaving service — I cannot recommend this platform enough.</p>
+        <div class="reviewer">
+          <div class="avatar">MR</div>
+          <div>
+            <div class="reviewer-name">Marcus Reid</div>
+            <div class="reviewer-loc">Manchester, UK</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">I've been using Workapp for my hair appointments for six months. My stylist is amazing and I never have to call or wait on hold. The whole experience is just effortless.</p>
+        <div class="reviewer">
+          <div class="avatar">AC</div>
+          <div>
+            <div class="reviewer-name">Amara Clarke</div>
+            <div class="reviewer-loc">Birmingham, UK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <h2>Ready to book your first service?</h2>
+    <p>Join 2 million+ customers who trust Workapp every day.</p>
+    <div class="cta-banner-btns">
+      <button class="btn-white" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book a service now</button>
+      <button class="btn-outline">Join as a professional</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#">Work<span>app</span></a>
+        <p>The world's most trusted platform for booking home and personal services.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">Cleaning</a>
+        <a href="#">Plumbing</a>
+        <a href="#">Hair &amp; Beauty</a>
+        <a href="#">Electrical</a>
+        <a href="#">Gardening</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Blog</a>
+        <a href="#">Partners</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help centre</a>
+        <a href="#">Safety</a>
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms of use</a>
+        <a href="#">Contact us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Workapp Ltd. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+      <div class="modal-icon">🎉</div>
+      <div class="modal-title">You're all set!</div>
+      <div class="modal-sub" id="modalMessage">We're searching for the best pros in your area and will send your confirmation shortly.</div>
+      <button class="modal-btn" onclick="document.getElementById('confirmModal').classList.remove('show')">Done</button>
+    </div>
+  </div>
+
+  <script>
+    // Set min date on date picker
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('dateInput').setAttribute('min', today);
+    document.getElementById('dateInput').value = today;
+
+    // Click a service card → pre-fill form and scroll to booking
+    function selectService(name) {
+      document.getElementById('serviceSelect').value = name;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Hero search → scroll to booking
+    function handleSearch() {
+      const q = document.getElementById('heroSearch').value.trim();
+      if (q) {
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Allow Enter key in hero search
+    document.getElementById('heroSearch').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') handleSearch();
+    });
+
+    // Submit booking form
+    function submitBooking() {
+      const svc = document.getElementById('serviceSelect').value;
+      const loc = document.getElementById('locationInput').value.trim();
+      const name = document.getElementById('nameInput').value.trim();
+      const phone = document.getElementById('phoneInput').value.trim();
+
+      if (!svc || !loc || !name || !phone) {
+        alert('Please fill in all fields to continue.');
+        return;
+      }
+
+      document.getElementById('modalMessage').textContent =
+        'Great news, ' + name + '! We\'re matching you with top-rated ' + svc +
+        ' professionals near ' + loc + '. We\'ll send confirmation to your phone shortly.';
+
+      document.getElementById('confirmModal').classList.add('show');
+    }
+
+    // Close modal on overlay click
+    document.getElementById('confirmModal').addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('show');
+    });
+  </script>
+
+</body>
+</html>
